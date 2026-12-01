@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DM Platform: prove da fare</title>
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.5 system-ui,sans-serif;max-width:52rem;margin:0 auto;padding:1rem}
+h1{margin-bottom:.2rem}h2{margin-top:2rem}
+.nota,small{opacity:.75}small{display:block}em{display:block;font-size:.875rem}
+.prova{border:1px solid #8886;border-radius:8px;padding:.6rem .8rem;margin:.5rem 0}
+.prova label{display:flex;gap:.7rem;cursor:pointer}
+.ok{width:1.3rem;height:1.3rem;flex:none;margin-top:.15rem}
+.note{width:100%;box-sizing:border-box;margin-top:.4rem;padding:.35rem;font:inherit;font-size:.875rem}
+.fatta{background:#2f9e6b22;border-color:#2f9e6b}
+.conta{font-weight:normal;font-size:1rem;opacity:.7}
+button{font:inherit;padding:.5rem 1rem}
+</style></head><body>
+<h1>Prove da fare</h1>
+<p>Due sessioni separate: <b>DM</b> e <b>Player</b> (una normale, una in incognito). Sito pubblico:
+<a href="https://dm-platform-steel.vercel.app">dm-platform-steel.vercel.app</a>.
+Le spunte restano salvate in questo browser.</p>
+<p><button id="copia">Copia gli esiti da mandare a Claude</button> <span id="fatto" role="status"></span></p>
+<section><h2>Recupero password (009) <span class="conta"></span></h2><p class="nota">In locale, su http://localhost:5173. Prima aggiungi gli indirizzi di ritorno in Supabase → Authentication → URL Configuration. Se passano: merge della #7.</p>
+<div class="prova" data-id="R1">
+<label><input type="checkbox" class="ok"><span><b>R1.</b> «Password dimenticata?», email registrata<small>Atteso: messaggio neutro, arriva l'email</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova R1"></div>
+<div class="prova" data-id="R2">
+<label><input type="checkbox" class="ok"><span><b>R2.</b> Email non registrata<small>Atteso: stesso messaggio, nessuna email</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova R2"></div>
+<div class="prova" data-id="R3">
+<label><input type="checkbox" class="ok"><span><b>R3.</b> Apri il link, salva una nuova password<small>Atteso: sei nell'app</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova R3"></div>
+<div class="prova" data-id="R4">
+<label><input type="checkbox" class="ok"><span><b>R4.</b> Esci; prova la vecchia, poi la nuova<small>Atteso: la vecchia è rifiutata, la nuova entra</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova R4"></div>
+<div class="prova" data-id="R5">
+<label><input type="checkbox" class="ok"><span><b>R5.</b> Riapri lo stesso link<small>Atteso: «Il link non vale più», con la possibilità di chiederne un altro</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova R5"></div>
+</section>
+<section><h2>Tablet (005 e 006) <span class="conta"></span></h2><p class="nota">Sul sito pubblico.</p>
+<div class="prova" data-id="T23">
+<label><input type="checkbox" class="ok"><span><b>T23.</b> Col dito misura con il righello, su quadrati ed esagoni<small>Atteso: La pagina non scorre</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova T23"></div>
+</section>
+<section><h2>Turni e iniziativa (004) <span class="conta"></span></h2><p class="nota">Sul sito pubblico. Servono i token «Goblin 1», «Goblin 2», «Orco» (del DM) e «Aria» (del Player).</p>
+<div class="prova" data-id="C1">
+<label><input type="checkbox" class="ok"><span><b>C1.</b> Il DM avvia un combattimento con Goblin 1, Orco e Aria<small>Atteso: A vede subito l'elenco dei tre, senza iniziative</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova C1"></div>
+<div class="prova" data-id="C2">
+<label><input type="checkbox" class="ok"><span><b>C2.</b> Il DM tira l'iniziativa di Goblin 1 con modificatore +2<small>Atteso: il valore compare per entrambi; nella chat c'è il tiro «Iniziativa · Goblin 1»</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova C2"></div>
+<div class="prova" data-id="C3">
+<label><input type="checkbox" class="ok"><span><b>C3.</b> Il DM scrive 15 a mano per Orco<small>Atteso: compare 15 per entrambi</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova C3"></div>
+<div class="prova" data-id="C4">
+<label><input type="checkbox" class="ok"><span><b>C4.</b> A tira per Aria; poi prova a scrivere un valore per Orco (dal pannello non può; dalla console <code>update</code> su Orco)<small>Atteso: Aria ha il suo valore; per Orco 0 righe aggiornate</small><em>Richiede la console: saltala, la faccio io.</em></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova C4"></div>
+<div class="prova" data-id="C5">
+<label><input type="checkbox" class="ok"><span><b>C5.</b> A dalla console: <code>rpc('roll_initiative', { p_token: &lt;Orco&gt;, p_modifier: 5 })</code><small>Atteso: errore <code>not_allowed</code>, e nessun tiro nuovo nella chat</small><em>Richiede la console: saltala, la faccio io.</em></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova C5"></div>
+<div class="prova" data-id="C6">
+<label><input type="checkbox" class="ok"><span><b>C6.</b> Valori 18, 15, 12<small>Atteso: ordine 18, 15, 12 per tutti</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova C6"></div>
+<div class="prova" data-id="C7">
+<label><input type="checkbox" class="ok"><span><b>C7.</b> Due partecipanti a 14, modificatori +3 e +1<small>Atteso: prima quello con +3</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova C7"></div>
+<div class="prova" data-id="C8">
+<label><input type="checkbox" class="ok"><span><b>C8.</b> Due a 14 con lo stesso modificatore; il DM preme «Sposta su» sul secondo<small>Atteso: si scambiano per tutti</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova C8"></div>
+<div class="prova" data-id="C9">
+<label><input type="checkbox" class="ok"><span><b>C9.</b> Un partecipante senza iniziativa; il DM prova «Inizia»<small>Atteso: pulsante disattivato, indicato chi manca</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova C9"></div>
+<div class="prova" data-id="C10">
+<label><input type="checkbox" class="ok"><span><b>C10.</b> Il DM preme «Inizia»<small>Atteso: turno al primo, round 1; il suo token ha l'anello menta sulla mappa per entrambi</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova C10"></div>
+<div class="prova" data-id="C11">
+<label><input type="checkbox" class="ok"><span><b>C11.</b> Il DM preme «Turno successivo» fino a tornare al primo<small>Atteso: il turno passa a ognuno; al ritorno al primo il round è 2</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova C11"></div>
+<div class="prova" data-id="C12">
+<label><input type="checkbox" class="ok"><span><b>C12.</b> Il DM preme «Turno precedente» al primo del round 2<small>Atteso: turno all'ultimo, round 1</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova C12"></div>
+<div class="prova" data-id="C13">
+<label><input type="checkbox" class="ok"><span><b>C13.</b> A cerca i comandi del turno; dalla console <code>update</code> di <code>encounters</code><small>Atteso: non li vede; 0 righe aggiornate</small><em>Richiede la console: saltala, la faccio io.</em></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova C13"></div>
+<div class="prova" data-id="C14">
+<label><input type="checkbox" class="ok"><span><b>C14.</b> A metà round il DM aggiunge Goblin 2 con iniziativa 12<small>Atteso: entra al posto giusto, il turno non cambia</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova C14"></div>
+<div class="prova" data-id="C15">
+<label><input type="checkbox" class="ok"><span><b>C15.</b> Il DM toglie il partecipante di turno<small>Atteso: il turno passa al successivo</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova C15"></div>
+<div class="prova" data-id="C16">
+<label><input type="checkbox" class="ok"><span><b>C16.</b> Il DM elimina dalla mappa il token di turno<small>Atteso: esce dall'elenco e il turno passa al successivo</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova C16"></div>
+<div class="prova" data-id="C17">
+<label><input type="checkbox" class="ok"><span><b>C17.</b> Un solo partecipante, «Turno successivo» due volte<small>Atteso: il round sale di uno ogni volta</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova C17"></div>
+<div class="prova" data-id="C18">
+<label><input type="checkbox" class="ok"><span><b>C18.</b> A ricarica la pagina a combattimento in corso<small>Atteso: vede elenco, turno e round attuali</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova C18"></div>
+<div class="prova" data-id="C19">
+<label><input type="checkbox" class="ok"><span><b>C19.</b> Il DM chiude e riapre la pagina<small>Atteso: il combattimento è com'era</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova C19"></div>
+<div class="prova" data-id="C20">
+<label><input type="checkbox" class="ok"><span><b>C20.</b> Il DM preme «Termina» e conferma<small>Atteso: elenco e anello spariscono per entrambi</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova C20"></div>
+<div class="prova" data-id="C21">
+<label><input type="checkbox" class="ok"><span><b>C21.</b> Solo tastiera: avviare, scrivere un'iniziativa, iniziare, turno avanti e indietro, terminare<small>Atteso: tutto funziona, focus visibile</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova C21"></div>
+</section>
+<section><h2>Schede personaggio (007) <span class="conta"></span></h2><p class="nota">Sul sito pubblico. Serve il token «Aria» assegnato al Player.</p>
+<div class="prova" data-id="S20">
+<label><input type="checkbox" class="ok"><span><b>S20.</b> Il DM collega la scheda di Aria al suo token; A apre il token dalla mappa<small>Atteso: si apre la scheda di Aria</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova S20"></div>
+<div class="prova" data-id="S21">
+<label><input type="checkbox" class="ok"><span><b>S21.</b> Il DM elimina il token di Aria<small>Atteso: la scheda resta, senza token</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova S21"></div>
+<div class="prova" data-id="S22">
+<label><input type="checkbox" class="ok"><span><b>S22.</b> A elimina la propria scheda<small>Atteso: chiede conferma, poi sparisce per tutti</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova S22"></div>
+<div class="prova" data-id="S23">
+<label><input type="checkbox" class="ok"><span><b>S23.</b> Vista pratica e classica a 390 px e da tastiera (Tab, Invio sui tiri)<small>Atteso: una colonna, nessuno scorrimento laterale; ogni campo e tiro ha un nome</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova S23"></div>
+</section>
+<section><h2>Mappe multiple (010) — NON ancora <span class="conta"></span></h2><p class="nota">Solo dopo la migrazione 0014, che applichiamo insieme al rilascio. Non spuntarle prima.</p>
+<div class="prova" data-id="M1">
+<label><input type="checkbox" class="ok"><span><b>M1.</b> Apri una campagna di prima<small>Atteso: «Scena 1» con mappa, griglia e token di prima</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova M1"></div>
+<div class="prova" data-id="M2">
+<label><input type="checkbox" class="ok"><span><b>M2.</b> Il DM aggiunge «Cripta», carica una mappa e un mostro<small>Atteso: il Player non vede cambiamenti</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova M2"></div>
+<div class="prova" data-id="M3">
+<label><input type="checkbox" class="ok"><span><b>M3.</b> Il Player, da console, legge <code>scenes</code> e <code>tokens</code><small>Atteso: solo la scena in gioco</small><em>Richiede la console: saltala, la faccio io.</em></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova M3"></div>
+<div class="prova" data-id="M4">
+<label><input type="checkbox" class="ok"><span><b>M4.</b> Il DM preme «Metti in gioco»<small>Atteso: il Player vede Cripta col mostro e il proprio token, senza ricaricare</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova M4"></div>
+<div class="prova" data-id="M5">
+<label><input type="checkbox" class="ok"><span><b>M5.</b> Il Player apre la scheda dal token<small>Atteso: è ancora collegata</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova M5"></div>
+<div class="prova" data-id="M6">
+<label><input type="checkbox" class="ok"><span><b>M6.</b> Con un combattimento aperto, cambio di scena<small>Atteso: rifiutato con il messaggio</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova M6"></div>
+<div class="prova" data-id="M7">
+<label><input type="checkbox" class="ok"><span><b>M7.</b> Dipingi celle, annulla, cambia dimensione, svuota, elimina la mappa a celle<small>Atteso: come prima, solo su quella scena</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova M7"></div>
+<div class="prova" data-id="M8">
+<label><input type="checkbox" class="ok"><span><b>M8.</b> Righello su una scena che si sta preparando<small>Atteso: il Player non lo vede</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova M8"></div>
+<div class="prova" data-id="M9">
+<label><input type="checkbox" class="ok"><span><b>M9.</b> «Porta qui» un token dalla scena in gioco a un'altra<small>Atteso: sparisce al Player</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova M9"></div>
+<div class="prova" data-id="M10">
+<label><input type="checkbox" class="ok"><span><b>M10.</b> Elimina una scena non in gioco<small>Atteso: sparisce con i suoi token</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova M10"></div>
+<div class="prova" data-id="M11">
+<label><input type="checkbox" class="ok"><span><b>M11.</b> Campagna nuova<small>Atteso: ha «Scena 1»</small></span></label>
+<input type="text" class="note" placeholder="Se fallisce, cosa vedi" aria-label="Note per la prova M11"></div>
+</section>
+<script>
+const CHIAVE = 'collaudo-dm-platform'
+const stato = JSON.parse(localStorage.getItem(CHIAVE) || '{}')
+const prove = [...document.querySelectorAll('.prova')]
+function aggiorna() {
+  for (const p of prove) p.classList.toggle('fatta', p.querySelector('.ok').checked)
+  for (const s of document.querySelectorAll('section')) {
+    const tutte = s.querySelectorAll('.ok')
+    s.querySelector('.conta').textContent = `${[...tutte].filter((c) => c.checked).length}/${tutte.length}`
+  }
+}
+for (const p of prove) {
+  const ok = p.querySelector('.ok'), note = p.querySelector('.note')
+  ok.checked = !!stato[p.dataset.id]?.ok
+  note.value = stato[p.dataset.id]?.note || ''
+  p.addEventListener('input', () => {
+    stato[p.dataset.id] = { ok: ok.checked, note: note.value }
+    localStorage.setItem(CHIAVE, JSON.stringify(stato))
+    aggiorna()
+  })
+}
+document.getElementById('copia').onclick = async () => {
+  const passate = prove.filter((p) => p.querySelector('.ok').checked).map((p) => p.dataset.id)
+  const note = prove.filter((p) => p.querySelector('.note').value).map((p) => `${p.dataset.id}: ${p.querySelector('.note').value}`)
+  const testo = `Passate: ${passate.join(', ') || 'nessuna'}\nProblemi:\n${note.join('\n') || 'nessuno'}`
+  try { await navigator.clipboard.writeText(testo); document.getElementById('fatto').textContent = 'Copiato' }
+  catch { prompt('Copia da qui:', testo) }
+}
+aggiorna()
+</script></body></html>
